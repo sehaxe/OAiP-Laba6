@@ -35,7 +35,7 @@ static void sort_even_after_max(int a[], int n)
         if (a[i] % 2 == 0) count++;
     if (count == 0) return;
 
-    evens = xmalloc((size_t)count * sizeof *evens);
+    evens = xmalloc(count * sizeof *evens);
     for (i = start; i < n; i++)
         if (a[i] % 2 == 0) evens[k++] = a[i];
 
@@ -62,7 +62,7 @@ int main(void)
     read_int("Размер массива n (1..100): ", 1, MAX_N, &n);
     read_int("Заполнение: 1 - вручную, 2 - случайно: ", 1, 2, &mode);
 
-    a = xmalloc((size_t)n * sizeof *a);
+    a = xmalloc(n * sizeof *a);
     for (i = 0; i < n; i++) {
         if (mode == 1) {
             snprintf(prompt, sizeof prompt, "a[%d] = ", i);

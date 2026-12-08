@@ -36,9 +36,9 @@ static void fill_matrix(int ***a, int *n, int *m)
     read_int("Столбцов m (1..20): ", 1, 20, m);
     read_int("Заполнение: 1 - вручную, 2 - случайно: ", 1, 2, &mode);
 
-    *a = xmalloc((size_t)*n * sizeof **a);
+    *a = xmalloc(*n * sizeof **a);
     for (i = 0; i < *n; i++) {
-        (*a)[i] = xmalloc((size_t)*m * sizeof ***a);
+        (*a)[i] = xmalloc(*m * sizeof ***a);
         for (j = 0; j < *m; j++) {
             if (mode == 1) {
                 char prompt[32];
